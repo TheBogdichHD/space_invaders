@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bsxrphlvamwp"]
+
+[ext_resource type="ArrayMesh" uid="uid://dgyo8nf8fkefi" path="res://aliens/models/ufo_1.obj" id="1_xrtmb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrtmb"]
+albedo_color = Color(0.85, 0.051000003, 0.06431647, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrtmb"]
+size = Vector3(3.5, 1.5, 1)
+
+[node name="UFO" type="CharacterBody3D" unique_id=328602076]
+collision_layer = 2
+collision_mask = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1417747793]
+mesh = ExtResource("1_xrtmb")
+surface_material_override/0 = SubResource("StandardMaterial3D_xrtmb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1268476685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_xrtmb")

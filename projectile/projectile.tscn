@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://u8qg0k5b1t4i"]
+
+[ext_resource type="Script" uid="uid://dn4cgyl3txod8" path="res://projectile/projectile.gd" id="1_6aa83"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ml5en"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6aa83"]
+size = Vector3(0.25, 0.25, 1)
+
+[node name="Projectile" type="Area3D" unique_id=427582199 groups=["Projectile"]]
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_6aa83")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1326864633]
+shape = SubResource("BoxShape3D_ml5en")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1614637627]
+mesh = SubResource("BoxMesh_6aa83")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

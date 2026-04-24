@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dui8q2b207ddl"]
+
+[ext_resource type="Script" uid="uid://bu0q335glw7bl" path="res://aliens/alien.gd" id="1_ovmrw"]
+[ext_resource type="ArrayMesh" uid="uid://cbfjsdu7gc1u" path="res://aliens/models/squid_1.obj" id="2_ovmrw"]
+[ext_resource type="ArrayMesh" uid="uid://c8uuampdmpemq" path="res://aliens/models/squid_2.obj" id="3_ovmrw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kkula"]
+albedo_color = Color(0.3205457, 0.51992583, 0.8760512, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_um6ge"]
+size = Vector3(2.4, 2, 1)
+
+[node name="Squid" type="CharacterBody3D" unique_id=596335620 groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 4
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+motion_mode = 1
+script = ExtResource("1_ovmrw")
+model_1 = ExtResource("2_ovmrw")
+model_2 = ExtResource("3_ovmrw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1145087582]
+mesh = ExtResource("2_ovmrw")
+surface_material_override/0 = SubResource("StandardMaterial3D_kkula")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=778347432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_um6ge")

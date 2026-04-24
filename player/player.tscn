@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dkty18kuxr7pn"]
+
+[ext_resource type="ArrayMesh" uid="uid://cp8f0vidghv70" path="res://aliens/models/crab_1.obj" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://clf7wy3kesxi" path="res://player/player.gd" id="1_rkbax"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
+albedo_color = Color(1, 1, 0.25882354, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rkbax"]
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1dw6"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0.27159172, 0.374393, 1, 0.13725491)
+
+[sub_resource type="SphereMesh" id="SphereMesh_yw30f"]
+material = SubResource("StandardMaterial3D_g1dw6")
+radius = 1.5
+height = 3.0
+radial_segments = 8
+rings = 4
+
+[node name="Player" type="CharacterBody3D" unique_id=2080668620]
+collision_mask = 20
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+motion_mode = 1
+script = ExtResource("1_rkbax")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=273051700]
+mesh = ExtResource("1_oul6g")
+surface_material_override/0 = SubResource("StandardMaterial3D_rkbax")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1964885823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_rkbax")
+
+[node name="ProjectileSpawnPoint" type="Marker3D" parent="." unique_id=19497859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.77990127)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=851024022]
+transform = Transform3D(1, 0, 0, 0, 0.8479649, 0.5300525, 0, -0.5300525, 0.8479649, 0, 15.288733, 6.984709)
+fov = 80.0
+
+[node name="Shield" type="MeshInstance3D" parent="." unique_id=803403263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+visible = false
+mesh = SubResource("SphereMesh_yw30f")

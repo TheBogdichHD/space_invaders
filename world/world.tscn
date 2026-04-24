@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cxo0a0y0j21he"]
+
+[ext_resource type="Texture2D" uid="uid://c46lwa313bw3v" path="res://world/white_local_star.png" id="1_h5o24"]
+[ext_resource type="PackedScene" uid="uid://dkty18kuxr7pn" path="res://player/player.tscn" id="2_4717r"]
+[ext_resource type="PackedScene" uid="uid://cfgsuiawol53y" path="res://ui/hud.tscn" id="4_h5o24"]
+[ext_resource type="PackedScene" uid="uid://danwl1haxu2wo" path="res://alien_spawner/alien_spawner.tscn" id="4_mmdvd"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_h5o24"]
+panorama = ExtResource("1_h5o24")
+
+[sub_resource type="Sky" id="Sky_h5o24"]
+sky_material = SubResource("PanoramaSkyMaterial_h5o24")
+
+[sub_resource type="Environment" id="Environment_fj7yv"]
+background_mode = 2
+sky = SubResource("Sky_h5o24")
+glow_enabled = true
+glow_intensity = 0.1
+glow_blend_mode = 0
+glow_hdr_threshold = 0.5
+glow_hdr_scale = 1.5
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_h5o24"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_mmdvd"]
+
+[node name="World" type="Node3D" unique_id=1711563175]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1681811744]
+environment = SubResource("Environment_fj7yv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1527995353]
+transform = Transform3D(-0.8660253, -0.43301275, 0.25000003, 0.47956333, -0.57785606, 0.66037977, -0.14148879, 0.6917964, 0.70809513, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=2080668620 instance=ExtResource("2_4717r")]
+
+[node name="AlienSpawner" parent="." unique_id=753850217 instance=ExtResource("4_mmdvd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -44.26735)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=146186279]
+
+[node name="HUD" parent="UI" unique_id=586284145 instance=ExtResource("4_h5o24")]
+
+[node name="Boundary" type="StaticBody3D" parent="." unique_id=1827302882]
+collision_layer = 16
+
+[node name="Right" type="CollisionShape3D" parent="Boundary" unique_id=1467637796]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 40, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_h5o24")
+
+[node name="Left" type="CollisionShape3D" parent="Boundary" unique_id=677253350]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -40, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_mmdvd")
+
+[node name="Back" type="CollisionShape3D" parent="Boundary" unique_id=1436429249]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 15)
+shape = SubResource("WorldBoundaryShape3D_mmdvd")
+
+[node name="Front" type="CollisionShape3D" parent="Boundary" unique_id=1566635576]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -8)
+shape = SubResource("WorldBoundaryShape3D_mmdvd")

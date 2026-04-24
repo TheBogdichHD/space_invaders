@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://vaamqhnwnhwb"]
+
+[ext_resource type="ArrayMesh" uid="uid://dnmabev1maq3w" path="res://aliens/models/octopus_1.obj" id="1_aa4kp"]
+[ext_resource type="Script" uid="uid://bu0q335glw7bl" path="res://aliens/alien.gd" id="1_kkula"]
+[ext_resource type="ArrayMesh" uid="uid://qutcfpahmtvn" path="res://aliens/models/octopus_2.obj" id="2_aa4kp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kkula"]
+albedo_color = Color(0.91764706, 0.627451, 0.13333334, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_um6ge"]
+size = Vector3(2.8, 2, 1)
+
+[node name="Octopus" type="CharacterBody3D" unique_id=596335620]
+collision_layer = 2
+collision_mask = 4
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+motion_mode = 1
+script = ExtResource("1_kkula")
+model_1 = ExtResource("1_aa4kp")
+model_2 = ExtResource("2_aa4kp")
+can_shoot = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1145087582]
+mesh = ExtResource("1_aa4kp")
+surface_material_override/0 = SubResource("StandardMaterial3D_kkula")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=778347432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_um6ge")
